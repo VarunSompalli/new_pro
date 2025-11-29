@@ -60,16 +60,28 @@ export default function App() {
     setResources(filtered);
   };
 
-  const addResource = (resource) => {
-    const newResource = { 
-      id: Date.now(), 
-      ...resource, 
-      approved: true,
-      image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=400&q=80"
-    };
-    setResources([...resources, newResource]);
-    alert("Resource added successfully!");
+ const addResource = (resource) => {
+  const newResource = {
+    id: Date.now(),
+    title: resource.title,
+    description: resource.description,
+    type: resource.type,
+    approved: true,
+
+    image:
+      "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=400&q=80",
+
+    // IMPORTANT — FILE SUPPORT
+    fileName: resource.fileName,
+    fileType: resource.fileType,
+    fileURL: resource.fileURL
   };
+
+  setResources([...resources, newResource]);
+
+  alert("Resource added successfully!");
+};
+
 
   const sendRequest = (req) => {
     const newRequest = { 
@@ -83,19 +95,32 @@ export default function App() {
   };
 
   const approveRequest = (id) => {
-    const req = requests.find((r) => r.id === id);
-    if (req) {
-      const newResource = {
-        ...req,
-        id: Date.now(),
-        approved: true,
-        image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=400&q=80"
-      };
-      setResources([...resources, newResource]);
-      setRequests(requests.filter((r) => r.id !== id));
-      alert("Request approved and added to resources!");
-    }
-  };
+  const req = requests.find((r) => r.id === id);
+
+  if (req) {
+    const newResource = {
+      id: Date.now(),
+      title: req.title,
+      description: req.description,
+      type: req.type,
+      approved: true,
+
+      image:
+        "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=400&q=80",
+
+      // In case later user uploads files
+      fileName: req.fileName || null,
+      fileType: req.fileType || null,
+      fileURL: req.fileURL || null
+    };
+
+    setResources([...resources, newResource]);
+    setRequests(requests.filter((r) => r.id !== id));
+
+    alert("Request approved and added to resources!");
+  }
+};
+
 
   const denyRequest = (id) => {
     setRequests(requests.filter((r) => r.id !== id));
